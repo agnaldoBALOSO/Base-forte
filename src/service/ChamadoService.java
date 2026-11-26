@@ -24,7 +24,7 @@ public class ChamadoService {
         );
 
         chamados.add(chamado);
-
+        
         System.out.println("Chamado cadastrado com sucesso!");
         System.out.println("Numero do chamado: " + chamado.getId());
     }

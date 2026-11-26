@@ -264,7 +264,7 @@ public class Main {
                 System.out.println("Prioridade invalida.");
                 return;
         }
-
+        limparTerminal();
         chamadoService.cadastrarChamado(
             setor, descricao, prioridade, usuario.getEmail()
         );
@@ -386,4 +386,15 @@ public class Main {
             }
         }
     }
+
+    public static void limparTerminal() {
+    try {
+        new ProcessBuilder("cmd", "/c", "cls")
+            .inheritIO()
+            .start()
+            .waitFor();
+    } catch (Exception e) {
+        System.out.println("Erro ao limpar o terminal.");
+    }
+}
 }
