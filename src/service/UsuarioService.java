@@ -23,9 +23,7 @@ public class UsuarioService {
         usuarios.add(admin);
     }
 
-    public boolean cadastrarUsuario(String nome, String email,
-                                    String senha, String perfil,
-                                    String setor) {
+    public boolean cadastrarUsuario(String nome, String email, String senha, String perfil, String setor) {
 
         if (nome.isBlank() || email.isBlank() || senha.isBlank()
                 || perfil.isBlank() || setor.isBlank()) {

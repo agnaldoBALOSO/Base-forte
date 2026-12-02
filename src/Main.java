@@ -6,7 +6,6 @@ import java.util.Scanner;
 import src.model.Usuario;
 import src.service.UsuarioService;
 import src.service.ChamadoService;
-import src.service.EquipamentoService;
 
 public class Main {
 
@@ -14,7 +13,6 @@ public class Main {
 
     static UsuarioService usuarioService = new UsuarioService();
     static ChamadoService chamadoService = new ChamadoService();
-    static EquipamentoService equipamentoService = new EquipamentoService();
 
     public static void main(String[] args) {
 
@@ -22,7 +20,7 @@ public class Main {
 
         do {
             System.out.println("\n===== SISTEMA BASE FORTE =====");
-            System.out.println("1 - Fazer login"); 
+            System.out.println("1 - Fazer login");
             System.out.println("0 - Sair");
 
             opcao = lerInteiro("Escolha uma opcao: ");
@@ -85,14 +83,8 @@ public class Main {
             System.out.println("3 - Consultar chamado");
             System.out.println("4 - Encerrar chamado");
             System.out.println("5 - Cancelar chamado");
-            System.out.println("6 - Visualizar historico");
-            System.out.println("7 - Reabrir chamado");
-            System.out.println("8 - Cadastrar usuario");
-            System.out.println("9 - Listar usuarios");
-            System.out.println("10 - Cadastrar equipamento");
-            System.out.println("11 - Listar equipamentos");
-            System.out.println("12 - Relatorio de chamados");
-            System.out.println("13 - Verificar prazos");
+            System.out.println("6 - Cadastrar usuario");
+            System.out.println("7 - Listar usuarios");
             System.out.println("0 - Sair da conta");
 
             opcao = lerInteiro("Escolha uma opcao: ");
@@ -121,38 +113,11 @@ public class Main {
                     break;
 
                 case 6:
-                    visualizarHistorico(usuario, true);
-                    break;
-
-                case 7:
-                    int idReabrir = lerInteiro("ID do chamado: ");
-                    chamadoService.reabrirChamado(
-                        idReabrir, usuario.getEmail(), true
-                    );
-                    break;
-
-                case 8:
                     cadastrarUsuario();
                     break;
 
-                case 9:
+                case 7:
                     usuarioService.listarUsuarios();
-                    break;
-
-                case 10:
-                    cadastrarEquipamento();
-                    break;
-
-                case 11:
-                    equipamentoService.listarEquipamentos();
-                    break;
-
-                case 12:
-                    chamadoService.gerarRelatorio();
-                    break;
-
-                case 13:
-                    chamadoService.verificarPrazos();
                     break;
 
                 case 0:
@@ -166,7 +131,7 @@ public class Main {
         } while (opcao != 0);
     }
 
-    // MENU DO USUARIO COMUM
+    // MENU DO USUARIO
     public static void menuUsuario(Usuario usuario) {
 
         int opcao;
@@ -177,8 +142,6 @@ public class Main {
             System.out.println("2 - Meus chamados");
             System.out.println("3 - Consultar chamado");
             System.out.println("4 - Cancelar chamado");
-            System.out.println("5 - Visualizar historico");
-            System.out.println("6 - Reabrir chamado");
             System.out.println("0 - Sair da conta");
 
             opcao = lerInteiro("Escolha uma opcao: ");
@@ -201,18 +164,6 @@ public class Main {
 
                 case 4:
                     cancelarChamado(usuario, false);
-                    break;
-
-                case 5:
-                    visualizarHistorico(usuario, false);
-                    break;
-
-                case 6:
-                    int id = lerInteiro("ID do chamado: ");
-
-                    chamadoService.reabrirChamado(
-                        id, usuario.getEmail(), false
-                    );
                     break;
 
                 case 0:
@@ -248,42 +199,56 @@ public class Main {
         String prioridade;
 
         switch (escolha) {
+
             case 1:
                 prioridade = "Baixa";
                 break;
+
             case 2:
                 prioridade = "Media";
                 break;
+
             case 3:
                 prioridade = "Alta";
                 break;
+
             case 4:
                 prioridade = "Urgente";
                 break;
+
             default:
                 System.out.println("Prioridade invalida.");
                 return;
         }
+
         limparTerminal();
+
         chamadoService.cadastrarChamado(
-            setor, descricao, prioridade, usuario.getEmail()
+            setor,
+            descricao,
+            prioridade,
+            usuario.getEmail()
         );
     }
 
     // CONSULTAR CHAMADO
-    public static void consultarChamado(Usuario usuario,
-                                        boolean administrador) {
+    public static void consultarChamado(
+            Usuario usuario,
+            boolean administrador) {
 
         int id = lerInteiro("Informe o ID do chamado: ");
 
         chamadoService.consultarChamado(
-            id, usuario.getEmail(), administrador
+            id,
+            usuario.getEmail(),
+            administrador
         );
     }
 
     // CANCELAR CHAMADO
-    public static void cancelarChamado(Usuario usuario,
-                                       boolean administrador) {
+    public static void cancelarChamado(
+            Usuario usuario,
+            boolean administrador) {
 
         int id = lerInteiro("Informe o ID do chamado: ");
 
@@ -291,18 +256,10 @@ public class Main {
         String motivo = scanner.nextLine();
 
         chamadoService.cancelarChamado(
-            id, motivo, usuario.getEmail(), administrador
-        );
-    }
-
-    // VISUALIZAR HISTORICO
-    public static void visualizarHistorico(Usuario usuario,
-                                           boolean administrador) {
-
-        int id = lerInteiro("Informe o ID do chamado: ");
-
-        chamadoService.visualizarHistorico(
-            id, usuario.getEmail(), administrador
+            id,
+            motivo,
+            usuario.getEmail(),
+            administrador
         );
     }
 
@@ -330,8 +287,10 @@ public class Main {
 
         if (escolha == 1) {
             perfil = "ADMINISTRADOR";
+
         } else if (escolha == 2) {
             perfil = "USUARIO";
+
         } else {
             System.out.println("Perfil invalido.");
             return;
@@ -341,32 +300,11 @@ public class Main {
         String setor = scanner.nextLine();
 
         usuarioService.cadastrarUsuario(
-            nome, email, senha, perfil, setor
-        );
-    }
-
-    // CADASTRAR EQUIPAMENTO
-    public static void cadastrarEquipamento() {
-
-        System.out.println("\n===== CADASTRO DE EQUIPAMENTO =====");
-
-        System.out.print("Numero do patrimonio: ");
-        String patrimonio = scanner.nextLine();
-
-        System.out.print("Tipo: ");
-        String tipo = scanner.nextLine();
-
-        System.out.print("Marca: ");
-        String marca = scanner.nextLine();
-
-        System.out.print("Modelo: ");
-        String modelo = scanner.nextLine();
-
-        System.out.print("Setor: ");
-        String setor = scanner.nextLine();
-
-        equipamentoService.cadastrarEquipamento(
-            patrimonio, tipo, marca, modelo, setor
+            nome,
+            email,
+            senha,
+            perfil,
+            setor
         );
     }
 
@@ -381,20 +319,24 @@ public class Main {
 
             try {
                 return Integer.parseInt(entrada);
+
             } catch (NumberFormatException e) {
                 System.out.println("Digite um numero valido.");
             }
         }
     }
 
+    // LIMPAR TERMINAL 
     public static void limparTerminal() {
-    try {
-        new ProcessBuilder("cmd", "/c", "cls")
-            .inheritIO()
-            .start()
-            .waitFor();
-    } catch (Exception e) {
-        System.out.println("Erro ao limpar o terminal.");
+
+        try {
+            new ProcessBuilder("cmd", "/c", "cls")
+                .inheritIO()
+                .start()
+                .waitFor();
+
+        } catch (Exception e) {
+            System.out.println("Erro ao limpar o terminal.");
+        }
     }
-}
 }
